@@ -33,16 +33,96 @@ http://vis-www.cs.umass.edu/lfw/ (Face Recognition)
 ## Project Overview
 This is a Python-based image classification system for detecting diseases in tomato leaves using Random Forest algorithm. The project follows a modular architecture with clear separation of data preprocessing, feature extraction, model training, and evaluation components.
 
-## Project Structure
-- **data/**: Dataset storage (train/test images organized by disease class)
-- **preprocessing/**: Image preprocessing modules (resize, normalize, augment)
-- **features/**: Feature extraction components (color, texture, statistical features)
-- **models/**: Machine learning models and training logic
-- **evaluation/**: Performance evaluation and metrics calculation
-- **utils/**: Helper functions and utilities
-- **visualization/**: Result visualization and plotting functions
-- **main.py**: Main execution script
-- **config.py**: Configuration parameters and constants
+## Project StructureFile Purpose Breakdown
+tomato_disease_detection/                    # 🔧 RENAMED (not tensorflow!)
+├── data/
+│   ├── raw/                                  # 🔧 ADDED for original data
+│   │   ├── train/
+│   │   │   ├── Tomato___Bacterial_spot/
+│   │   │   ├── Tomato___Early_blight/
+│   │   │   ├── Tomato___healthy/
+│   │   │   ├── Tomato___Late_blight/
+│   │   │   ├── Tomato___Leaf_Mold/
+│   │   │   ├── Tomato___Septoria_leaf_spot/
+│   │   │   ├── Tomato___Spider_mites Two-spotted_spider_mite/
+│   │   │   ├── Tomato___Target_Spot/
+│   │   │   ├── Tomato___Tomato_mosaic_virus/
+│   │   │   └── Tomato___Tomato_Yellow_Leaf_Curl_Virus/
+│   │   └── test/
+│   │       ├── Tomato___Bacterial_spot/
+│   │       ├── Tomato___Early_blight/
+│   │       ├── Tomato___healthy/
+│   │       ├── Tomato___Late_blight/
+│   │       ├── Tomato___Leaf_Mold/
+│   │       ├── Tomato___Septoria_leaf_spot/
+│   │       ├── Tomato___Spider_mites Two-spotted_spider_mite/
+│   │       ├── Tomato___Target_Spot/
+│   │       ├── Tomato___Tomato_mosaic_virus/
+│   │       └── Tomato___Tomato_Yellow_Leaf_Curl_Virus/
+│   ├── processed/                            # ✅ GOOD
+│   │   ├── train/
+│   │   └── test/
+│   └── features/                             # ✅ GOOD
+│       ├── train_features.npy
+│       ├── train_labels.npy
+│       ├── test_features.npy
+│       └── test_labels.npy
+├── preprocessing/                            # 🔧 SIMPLIFIED
+│   ├── __init__.py                          # ✅ GOOD
+│   ├── data_loader.py                       # ✅ GOOD
+│   ├── image_processor.py                   # 🔧 KEEP ONLY THIS ONE
+│   ├── feature_extractor.py                 # ✅ GOOD
+│   └── object_detection.py                  # 🔧 ADDED for leaf detection
+├── features/                                # 🔧 ADDED folder
+│   ├── __init__.py
+│   ├── color_features.py                    # RGB/HSV histograms
+│   ├── texture_features.py                  # LBP textures
+│   └── statistical_features.py              # Mean, std, etc.
+├── models/                                  # ✅ MOSTLY GOOD
+│   ├── __init__.py                          # ✅ GOOD
+│   ├── random_forest_model.py               # ✅ GOOD
+│   ├── model_trainer.py                     # 🔧 RENAMED (was model_utils.py)
+│   └── model_utils.py                       # 🔧 KEEP for save/load functions
+├── evaluation/                              # 🔧 ADDED folder
+│   ├── __init__.py
+│   ├── metrics.py                           # Accuracy, precision, recall
+│   ├── confusion_matrix.py                  # Confusion matrix analysis
+│   └── performance_analysis.py              # Comprehensive evaluation
+├── utils/                                   # 🔧 REORGANIZED
+│   ├── __init__.py                          # ✅ GOOD
+│   ├── config.py                            # ✅ GOOD
+│   ├── file_utils.py                        # 🔧 ADDED for file operations
+│   └── treatment_advisor.py                 # 🔧 ADDED for disease treatments
+├── visualization/                           # 🔧 MOVED from utils
+│   ├── __init__.py
+│   ├── plot_generator.py                    # Create charts and plots
+│   ├── confusion_plots.py                   # Visualize confusion matrices
+│   └── results_dashboard.py                 # Comprehensive visualizations
+├── notebooks/                               # ✅ GOOD
+│   ├── 01_data_exploration.ipynb            # ✅ GOOD
+│   ├── 02_preprocessing_experiments.ipynb   # 🔧 ADDED
+│   ├── 03_feature_analysis.ipynb            # 🔧 ADDED
+│   ├── 04_model_training.ipynb              # 🔧 ADDED
+│   └── 05_results_visualization.ipynb       # 🔧 ADDED
+├── results/                                 # ✅ GOOD structure
+│   ├── models/                              # ✅ GOOD
+│   │   └── random_forest_20250902_231748.pkl
+│   ├── plots/                               # ✅ GOOD
+│   │   ├── confusion_matrix.png
+│   │   ├── feature_importance.png
+│   │   └── accuracy_plots.png
+│   ├── predictions/                         # ✅ GOOD
+│   │   └── test_predictions.csv
+│   └── reports/                             # ✅ GOOD
+│       └── model_performance_report.json    # 🔧 BETTER FORMAT
+├── .cursorrules                             # 🔧 FIXED FILENAME
+├── .venv/                                   # ✅ GOOD (virtual environment)
+├── .gitignore                               # 🔧 ADDED (ignore .venv, __pycache__, etc.)
+├── main.py                                  # 🔧 KEEP ONLY ONE
+├── demo.py                                  # ✅ GOOD for presentation
+├── requirements.txt                         # ✅ GOOD
+└── README.md                                # ✅ GOOD
+
 
 ## Technology Stack
 - Python 3.8+
@@ -207,3 +287,5 @@ The student is clear about every piece of the work done.
 
 ## Requirement
 This project only use Random Forest Algorithm. Dont use other than Random Forest Algorithm
+
+ensure no over 5% overfit
