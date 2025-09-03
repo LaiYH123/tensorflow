@@ -1,0 +1,209 @@
+## Project Overview
+Tomato Leaf Disease Detection
+Kindly refer to this kaggle to reach more information https://www.kaggle.com/code/samanfatima7/tomato-leaf-disease-94-accuracy
+The dataset is import from here.
+
+## Details
+The basic requirements for each research area are available in the Titles section (see the following page). It is important to note that, fulfilling those requirements might only be helping you to get an Average or Good grade. In order to achieve an Excellent grade, extra efforts are required such as learning new skills, introducing new ideas, implementing complex AI algorithms, demonstrating the ability to process big data, and/or producing excellent reports with a working prototype.
+
+## Titles
+6. Image Processing and Computer Vision
+Identify an image processing or computer vision problem to be solved. For example:
+Text detection and Optical Character Recognition (OCR)
+Object Detection and Classification
+Pedestrian Detection and Human Action Recognition
+Face Recognition
+Image Segmentation
+Perform background study on the problem and method to be used. Explore the state-of-the-art methods and technologies used to address the problem (e.g., Convolutional Neural Networks (CNNs), YOLO, Mask R-CNN, etc.).
+Search for the respective dataset (you may download the public online dataset or perform data gathering by yourself).
+Data pre-processing and representation such as
+Image resizing, normalization, and augmentation.
+Label encoding for classification tasks.
+Annotation for object detection or segmentation tasks.
+Each member is required to develop using different algorithms such as CNN, Machine Learning, YOLO and etc. Compare the results of different methods in terms of accuracy, precision, recalls, etc. You can also demo the development system in real-life scenario (optional).
+Based on the results, explain the performance of the chosen methods (e.g. compare the advantage, disadvantage, and characteristic of the methods).
+Hint: students may refer to the webpage for idea and dataset:
+http://yann.lecun.com/exdb/mnist/ (Handwritten Digits recognition)
+http://host.robots.ox.ac.uk/pascal/VOC/voc2012/index.html (Object detection and recognition)
+https://www.kaggle.com/c/cifar-10 (Object recognition)
+http://vis-www.cs.umass.edu/lfw/ (Face Recognition)
+
+# Tomato Leaf Disease Detection System - Cursor Rules
+
+## Project Overview
+This is a Python-based image classification system for detecting diseases in tomato leaves using Random Forest algorithm. The project follows a modular architecture with clear separation of data preprocessing, feature extraction, model training, and evaluation components.
+
+## Project Structure
+- **data/**: Dataset storage (train/test images organized by disease class)
+- **preprocessing/**: Image preprocessing modules (resize, normalize, augment)
+- **features/**: Feature extraction components (color, texture, statistical features)
+- **models/**: Machine learning models and training logic
+- **evaluation/**: Performance evaluation and metrics calculation
+- **utils/**: Helper functions and utilities
+- **visualization/**: Result visualization and plotting functions
+- **main.py**: Main execution script
+- **config.py**: Configuration parameters and constants
+
+## Technology Stack
+- Python 3.8+
+- scikit-learn for Random Forest implementation
+- OpenCV for image processing
+- NumPy for numerical operations
+- Matplotlib/Seaborn for visualization
+- Pandas for data manipulation
+
+## Dataset Requirements
+- **Input**: 1000 training images + 1000 test images
+- **Classes**: Multiple tomato leaf disease categories (Healthy, Early Blight, Late Blight, etc.)
+- **Format**: JPG/PNG images of tomato leaves
+- **Organization**: Separate folders for each disease class
+
+## Coding Conventions
+- Use descriptive variable names (e.g., `extracted_features`, `trained_model`, not `x`, `y`)
+- Follow Python PEP 8 naming conventions (snake_case for variables/functions, PascalCase for classes)
+- Add docstrings for all functions and classes
+- Implement proper error handling for file operations and model training
+- Use type hints where appropriate
+- Keep functions focused and modular (single responsibility principle)
+- Add progress bars for long-running operations
+
+## Image Processing Guidelines
+- **Resize**: Standardize all images to 224x224 pixels
+- **Normalize**: Scale pixel values to [0, 1] range
+- **Color Space**: Work primarily with RGB, convert to HSV for color analysis
+- **Augmentation**: Apply rotation (±15°), horizontal flip, brightness adjustment (optional)
+- **Format**: Ensure consistent image format (RGB, uint8)
+
+## Feature Extraction Strategy
+- **Color Features**: RGB and HSV histograms (primary indicators of disease)
+- **Texture Features**: Local Binary Patterns (LBP) for disease texture analysis
+- **Statistical Features**: Mean, standard deviation, skewness of pixel intensities
+- **Shape Features**: Basic geometric properties (if needed)
+- **Feature Vector**: Combine all features into single vector per image
+
+## Model Implementation Rules
+- Use **Random Forest** as primary algorithm (100-200 trees recommended)
+- Implement **stratified train-test split** to maintain class balance
+- Use **cross-validation** for model validation (5-fold recommended)
+- Apply **hyperparameter tuning** for optimal performance
+- Implement **feature importance analysis** for interpretability
+
+## Performance Metrics
+- **Primary Metric**: Classification accuracy (target: 80-90%)
+- **Additional Metrics**: Precision, Recall, F1-score per class
+- **Visualization**: Confusion matrix, ROC curves, feature importance plots
+
+## File Naming Conventions
+- Images: `disease_class_image_id.jpg` (e.g., `healthy_001.jpg`)
+- Scripts: `module_purpose.py` (e.g., `feature_extraction.py`)
+- Models: `algorithm_timestamp.pkl` (e.g., `random_forest_20241201.pkl`)
+- Results: `results_algorithm_date.json`
+
+## Data Pipeline Architecture
+1. **Data Loading**: Load and organize images by class
+2. **Preprocessing**: Resize, normalize, and augment images
+3. **Feature Extraction**: Extract color, texture, and statistical features
+4. **Model Training**: Train Random Forest with extracted features
+5. **Evaluation**: Test model and calculate performance metrics
+6. **Visualization**: Generate plots and performance visualizations
+
+## Configuration Management
+```python
+# config.py structure
+IMAGE_SIZE = (224, 224)
+BATCH_SIZE = 32
+N_TREES = 150
+TEST_SIZE = 0.2
+RANDOM_STATE = 42
+FEATURE_TYPES = ['color', 'texture', 'statistical']
+```
+
+## Error Handling Guidelines
+- Handle missing or corrupted image files gracefully
+- Validate image format and dimensions before processing
+- Check for sufficient memory during feature extraction
+- Implement fallback strategies for failed preprocessing
+- Log all errors with timestamps and context
+
+## Evaluation Standards
+- **Minimum Accuracy**: 80% for passing implementation
+- **Good Performance**: 85-90% accuracy with proper validation
+- **Excellent Performance**: 90%+ with comprehensive analysis
+- **Model Interpretability**: Feature importance analysis required
+- **Reproducibility**: Set random seeds for consistent results
+
+## Presentation Requirements
+- **Demo Script**: Create simple demo for real-time prediction
+- **Visualization**: Generate clear performance charts
+- **Model Explanation**: Prepare simple explanation of Random Forest
+- **Results Summary**: One-page summary of key findings
+
+## Security and Validation
+- Validate input image formats and sizes
+- Sanitize file paths and names
+- Check for malformed or suspicious image files
+- Implement bounds checking for numerical operations
+
+## Testing Guidelines
+- Test with sample images from each disease class
+- Validate preprocessing pipeline with edge cases
+- Test model persistence (save/load functionality)
+- Verify feature extraction consistency
+- Test demo script with new images
+
+## Performance Optimization
+- Use vectorized operations with NumPy
+- Implement batch processing for large datasets
+- Cache extracted features to avoid recomputation
+- Use efficient image loading techniques
+- Monitor memory usage during processing
+
+## Problem Statement
+Develop an automated system to classify tomato leaf diseases using machine learning. The system should accurately identify various diseases affecting tomato plants from leaf images, helping farmers and agricultural experts make informed decisions for crop management. The solution must be practical, efficient, and suitable for real-world deployment.
+
+## Prototype Assessment Rubrics (60%)
+CLO
+Item
+Criteria
+Poor (0-4)
+Accomplished (5-7)
+Good (8-10)
+3
+User interface / Output (10%)
+Poor or confusing design of UI or output, which provides inadequate information/outputs.
+Most of the information/outputs generated are less accurate. Layout of information is not organized.
+Adequate information/outputs needed are generated.
+The information/output generated are accurate but some with errors. Layout of information is organized.
+All the necessary information/outputs are generated. All or most of the information/outputs generated are accurate. Minor errors can be ignored.
+Layout of information is well-organized.
+3
+Programming (20%)
+The end product fails with many logic errors, many actions lacked exception handling. Solutions are over-simplified. Programming skill needs improvement. 
+Minimal validations are provided. Business rules are not validated.
+Major parts are logical, but some steps to complete a specific job may be tedious or unnecessarily complicated. Program algorithm demonstrates acceptable level of complexity. The student is qualified to be a programmer. 
+Important and necessary validations are provided.
+
+
+Correct and logical flow, exceptions are handled well. Demonstrates appropriate or high level of complex algorithms and programming skills. 
+Thorough and thoughtful validations are provided. All important business rules are validated.
+3
+Degree of completion (10%)
+Too much still remain to be done. Basic requirements are not fulfilled.
+The end product produces enormous errors, faults or incorrect results.
+All required features present in the interface within the required scope, but some are simplified. Or one or two features are missing.
+The system is able to run with minor errors.
+All required features present in the interface within or beyond the required scope. 
+No bugs during demonstration.
+3
+System implementation (10%)
+The end product is produced with different system design or approach, which is not related to the initial proposal.
+The end product conforms to most of the system design, but some are different from the specification.
+The end product fully conforms to the proposed system design.
+3
+Presentation and on-the-spot coding (10%)
+The student is unclear about the work produced, sometimes not even knowing where to find the source code.
+The student knows the code whereabouts, but sometimes may not be clear why the work was done in such a way.
+The student is clear about every piece of the work done.
+
+## Requirement
+This project only use Random Forest Algorithm. Dont use other than Random Forest Algorithm

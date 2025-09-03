@@ -1,0 +1,12 @@
+ADVANCED TOMATO DISEASE DETECTION RESULTS
+==================================================
+
+Timestamp: 20250903_102933
+Training samples: 1000
+Original features: 245
+Selected features: 100
+Feature reduction: 59.2%
+Stratified CV accuracy: 0.5930 ± 0.0319
+Final validation accuracy: 0.6450
+
+Advanced Features Used:

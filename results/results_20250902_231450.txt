@@ -1,0 +1,11 @@
+TOMATO DISEASE DETECTION RESULTS
+========================================
+
+Timestamp: 20250902_231450
+Training samples: 8000
+Validation samples: 2000
+Feature dimensions: 245
+Cross-validation accuracy: 0.9381 ± 0.0065
+Validation accuracy: 0.9395
+
+Model saved to: models\random_forest_20250902_231450.pkl
